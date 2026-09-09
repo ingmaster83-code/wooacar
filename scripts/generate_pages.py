@@ -112,6 +112,7 @@ def header_html(title: str, desc: str, canonical: str, depth: int = 1, keywords:
       <a href="{root}정비업체.html">정비업체(카센터)</a>
       <a href="{root}렌터카.html">렌터카</a>
       <a href="{root}단속카메라.html">무인단속카메라</a>
+      <a href="{root}검사소.html">자동차검사소</a>
     </nav>
   </div>
 </header>
@@ -346,6 +347,25 @@ def camera_card_html(it: dict, root: str = "") -> str:
 </div>"""
 
 
+def inspect_card_html(it: dict, root: str = "") -> str:
+    detail_rows = [f'<div class="facility-meta"><span>📍 {esc(it.get("addr",""))}</span></div>']
+    if it.get("operTime"):
+        detail_rows.append(f'<div class="facility-meta"><span>🕐 {esc(it["operTime"])}</span></div>')
+    if it.get("services"):
+        detail_rows.append(f'<div class="facility-meta"><span>🔧 {" · ".join(esc(s) for s in it["services"])}</span></div>')
+    return f"""<div class="facility-card">
+  <div class="facility-card-body">
+    <div class="facility-name">{esc(it.get("name",""))}</div>
+    {"".join(detail_rows)}
+    <div class="facility-tags"><span class="tag tag-dept">자동차검사소</span></div>
+  </div>
+  <div class="facility-card-right">
+    {_tel_btn(it, root)}
+    {_map_btn(it, root)}
+  </div>
+</div>"""
+
+
 # ── sitemap.xml ────────────────────────────────────────────
 
 def _encode_url(path: str) -> str:
@@ -375,8 +395,9 @@ def main():
     autos = (load_json(DATA_DIR / "autos.json") or {}).get("items", [])
     rentals = (load_json(DATA_DIR / "rentals.json") or {}).get("items", [])
     cameras = (load_json(DATA_DIR / "cameras.json") or {}).get("items", [])
+    inspects = (load_json(DATA_DIR / "inspects.json") or {}).get("items", [])
 
-    print(f"  정비업체 {len(autos):,}개 / 렌터카 {len(rentals):,}개 / 단속카메라 {len(cameras):,}개 로드")
+    print(f"  정비업체 {len(autos):,}개 / 렌터카 {len(rentals):,}개 / 단속카메라 {len(cameras):,}개 / 검사소 {len(inspects):,}개 로드")
 
     if autos:
         generate_category_pages("auto", "정비업체", "자동차정비업체", autos, auto_card_html)
@@ -384,6 +405,8 @@ def main():
         generate_category_pages("rental", "렌터카", "렌터카업체", rentals, rental_card_html)
     if cameras:
         generate_category_pages("camera", "단속카메라", "무인교통단속카메라", cameras, camera_card_html)
+    if inspects:
+        generate_category_pages("inspect", "검사소", "자동차검사소", inspects, inspect_card_html)
 
     pages = []
     for f in DOCS_DIR.rglob("*.html"):

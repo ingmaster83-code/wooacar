@@ -163,12 +163,57 @@ def process_camera():
     return items
 
 
+def process_inspect():
+    raw = load_raw("inspect")
+    items, skipped = [], 0
+    for d in raw:
+        name = (d.get("INSPOFC_NM") or "").strip()
+        addr = (d.get("RDNMADR") or "").strip() or (d.get("LNMADR") or "").strip()
+        if not name or not addr:
+            skipped += 1
+            continue
+        do_full = addr.split()[0]
+        do_short = DO_MAP.get(do_full)
+        if do_short is None:
+            skipped += 1
+            continue
+        svc = []
+        if (d.get("NEW_INSPOFC_YN") or "").strip() == "Y":
+            svc.append("신규검사")
+        if (d.get("FDRM_INSPOFC_YN") or "").strip() == "Y":
+            svc.append("정기검사")
+        if (d.get("TUNING_INSPOFC_YN") or "").strip() == "Y":
+            svc.append("튜닝검사")
+        if (d.get("EXHST_GAS_INSPOFC_YN") or "").strip() == "Y":
+            svc.append("배출가스정밀검사")
+        items.append({
+            "name": name,
+            "type": (d.get("INSPOFC_TYPE") or "").strip(),
+            "sido_nm": do_short,
+            "sggu_nm": extract_sigungu(addr),
+            "addr": addr,
+            "x": (d.get("LONGITUDE") or "").strip(),
+            "y": (d.get("LATITUDE") or "").strip(),
+            "operTime": (d.get("OPER_TIME") or "").strip(),
+            "services": svc,
+            "tel": (d.get("INSPOFC_PHONE_NUMBER") or "").strip(),
+            "institution": (d.get("INSTITUTION_NM") or "").strip(),
+            "refDate": (d.get("REFERENCE_DATE") or "").strip(),
+        })
+    (DATA_DIR / "inspects.json").write_text(
+        json.dumps({"items": items}, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"자동차검사소: {len(items)}개 저장 (제외 {skipped})")
+    return items
+
+
 def main():
     autos = process_auto()
     rentals = process_rental()
     cameras = process_camera()
+    inspects = process_inspect()
 
-    for label, items in [("정비업체", autos), ("렌터카", rentals), ("단속카메라", cameras)]:
+    for label, items in [("정비업체", autos), ("렌터카", rentals), ("단속카메라", cameras), ("검사소", inspects)]:
         c = Counter(i["sido_nm"] for i in items)
         print(f"\n{label} 지역별 수:")
         for do, cnt in c.most_common(5):

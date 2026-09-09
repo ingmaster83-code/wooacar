@@ -61,6 +61,17 @@ DATASETS = {
         ],
         "out": DATA_DIR / "camera_raw.json",
     },
+    "inspect": {
+        "label": "자동차검사소",
+        "pk": "15021107",
+        "table": "tn_pubr_public_car_inspofc_api",
+        "columns": [
+            "INSPOFC_NM", "INSPOFC_TYPE", "RDNMADR", "LNMADR", "LATITUDE", "LONGITUDE",
+            "INSPOFC_PHONE_NUMBER", "OPER_TIME", "NEW_INSPOFC_YN", "FDRM_INSPOFC_YN",
+            "TUNING_INSPOFC_YN", "EXHST_GAS_INSPOFC_YN", "INSTITUTION_NM", "REFERENCE_DATE",
+        ],
+        "out": DATA_DIR / "inspect_raw.json",
+    },
 }
 
 

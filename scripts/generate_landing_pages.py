@@ -30,6 +30,11 @@ CONFIGS = {
         "desc_word": "무인단속카메라", "count_label": "43,347곳",
         "intro": "「도로교통법」에 따라 설치·관리되는 고정식 무인교통단속카메라 정보입니다. 안전운전 참고용으로만 활용하세요.",
     },
+    "검사소": {
+        "file": "inspects.json", "icon": "🚦", "label": "자동차검사소",
+        "desc_word": "자동차검사소", "count_label": "820곳",
+        "intro": "「자동차관리법」에 따라 국토교통부 장관·지방자치단체장이 지정한 자동차검사소 정보입니다. 정기검사·튜닝검사·배출가스정밀검사 가능 여부를 확인하세요.",
+    },
 }
 
 
@@ -78,6 +83,7 @@ def main():
       <a href="정비업체.html" {'style="color:var(--primary)"' if folder=="정비업체" else ""}>정비업체(카센터)</a>
       <a href="렌터카.html" {'style="color:var(--primary)"' if folder=="렌터카" else ""}>렌터카</a>
       <a href="단속카메라.html" {'style="color:var(--primary)"' if folder=="단속카메라" else ""}>무인단속카메라</a>
+      <a href="검사소.html" {'style="color:var(--primary)"' if folder=="검사소" else ""}>자동차검사소</a>
     </nav>
   </div>
 </header>
