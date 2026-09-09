@@ -82,6 +82,7 @@ def header_html(title: str, desc: str, canonical: str, depth: int = 1, keywords:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">{kw_tag}
+  <meta name="naver-site-verification" content="31dbd2101d8aa0ccb408494012e451f3f1317e86" />
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:type" content="website">

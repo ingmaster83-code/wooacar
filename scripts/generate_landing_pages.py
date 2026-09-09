@@ -55,6 +55,7 @@ def main():
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wooacar.wooahouse.com/{folder}.html">
   <link rel="canonical" href="https://wooacar.wooahouse.com/{folder}.html">
+  <meta name="naver-site-verification" content="31dbd2101d8aa0ccb408494012e451f3f1317e86" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
