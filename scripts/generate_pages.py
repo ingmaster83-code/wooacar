@@ -284,7 +284,16 @@ def _generate_sido_index(folder, label, sido_nm, sggus, by_region):
   </div>
 </section>
 <div class="container section">
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">{links}</div>
+  <div class="layout-with-sidebar">
+    <div class="layout-main">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">{links}</div>
+    </div>
+    <aside>
+      <div class="sidebar-sticky">
+        {ad_banner('ad-side')}
+      </div>
+    </aside>
+  </div>
 </div>
 {footer_html(root)}"""
 
