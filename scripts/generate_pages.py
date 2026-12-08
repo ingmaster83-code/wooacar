@@ -488,3 +488,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # 동네·정비업 종류별 페이지와 연결 블록
+    import add_area_pages
+    add_area_pages.run()
