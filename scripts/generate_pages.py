@@ -494,3 +494,6 @@ if __name__ == "__main__":
     # 단속카메라 동네·제한속도·도로별 페이지
     import add_camera_pages
     add_camera_pages.run()
+    # 업체 상세 페이지
+    import add_detail_pages
+    add_detail_pages.run()
