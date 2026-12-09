@@ -491,3 +491,6 @@ if __name__ == "__main__":
     # 동네·정비업 종류별 페이지와 연결 블록
     import add_area_pages
     add_area_pages.run()
+    # 단속카메라 동네·제한속도·도로별 페이지
+    import add_camera_pages
+    add_camera_pages.run()
